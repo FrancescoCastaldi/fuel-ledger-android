@@ -6,6 +6,12 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-13
+
+### Changed
+
+- Cloud sync uses the Supabase publishable key instead of the legacy anon key. Access is still limited by row level security to your own data. Versions 0.16.0 and older stop syncing with the cloud: install this version to keep syncing. Your data on the phone is not affected.
+
 ## [0.16.0] - 2026-12-13
 
 ### Added
