@@ -1,0 +1,5 @@
+# Release counter: one line per published version, oldest first.
+# Format: <versionName> <versionCode>
+# Add the line for a new release in the same commit that bumps app/build.gradle.kts.
+# tools/check-release.ps1 fails when the last line does not match the app, or when versionCode does not grow.
+0.16.0 19

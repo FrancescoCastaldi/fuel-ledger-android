@@ -13,6 +13,13 @@
 9. One branch only: `main`. Do not keep feature branches, locally or on GitHub. Work lands on `main`; for a change that needs review, open a pull request from a short-lived branch and delete it as soon as it is merged. Release tags point to commits that are on `main`.
 10. Every version that is pushed gets a GitHub release with its APK attached (`vX.Y.Z` tag, one `FuelLedger-vX.Y.Z.apk`, notes from `docs/releases/vX.Y.Z.md`), created at the same time as the push. The in-app update (`update/GitHubReleases.kt`) reads only the latest GitHub release: without it the app says there are no updates. Follow "Publishing a release" in `docs/install.md`; the tag must match `versionName`.
 
+## Development rules and release counters
+
+1. Every release follows this order, and each step is checked before the next one: bump `versionName` and `versionCode` in `app/build.gradle.kts` (`versionCode` grows by exactly 1) and `VERSION` in `build_apk.bat`; append `<versionName> <versionCode>` to `docs/releases/version-counters.txt`; write the `CHANGELOG.md` section and `docs/releases/vX.Y.Z.md`; run `powershell -NoProfile -File tools\check-release.ps1` and `.\gradlew.bat testDebugUnitTest`; merge to `main`; build the APK with `build_apk.bat`; tag `vX.Y.Z` on the `main` commit and create the GitHub release with the APK attached.
+2. A version number is never reused. `tools/check-release.ps1` fails when the tag already exists locally or on `origin`.
+3. A release is complete only when `gh release view vX.Y.Z` shows the release with exactly one `FuelLedger-vX.Y.Z.apk` asset. A tag without that release does not count as published.
+4. The counters in `docs/releases/version-counters.txt` are the release history: one line per published version, oldest first. Do not edit an existing line.
+
 ## Toolchain
 
 Use JDK 17 or 21 and Android SDK 34. The wrapper uses Gradle 8.7.
