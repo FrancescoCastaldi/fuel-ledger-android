@@ -6,6 +6,16 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Changed
+
+- Visual refresh across the app. Day mode reads as a paper logbook and night mode as an instrument cluster. The amber accent is reserved for fills, the gauge and primary actions, while text accents use a deeper amber in day mode so they stay readable on paper.
+- Screen titles and section titles use Barlow Condensed, and numbers use tabular figures so columns line up. Labels in the redesigned screens use sentence case instead of all caps.
+- Fill-ups, expenses and deadlines are shown as ledger rows: the main value on the left, the figures on the right, and hairline separators instead of cards.
+- The fill-up form is grouped into Receipt, Reading and Amount sections, and the full tank switch sits last.
+- Status labels are outlined pills. Due soon uses the warning color and overdue keeps the danger color.
+- Charts draw other spending in steel grey so fuel stays the accent, and each chart has a legend.
+- The navigation bar and home screen widget use the readable amber text accent for their selected and label colors.
+
 ## [0.14.0] - 2026-11-19
 
 ### Added
