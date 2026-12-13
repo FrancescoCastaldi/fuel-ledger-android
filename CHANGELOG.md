@@ -6,6 +6,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-13
+
 ### Added
 
 - The fuel checkpoint dialog can read odometer, remaining range and fuel percentage from a screenshot, on the phone, with no network. The values stay editable before they are saved.

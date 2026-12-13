@@ -4,3 +4,4 @@
 # tools/check-release.ps1 fails when the last line does not match the app, or when versionCode does not grow.
 0.16.0 19
 0.16.1 20
+0.17.0 21
