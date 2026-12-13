@@ -55,7 +55,7 @@ Repository documentation is in English. Units remain kilometers, liters and euro
 
 ## Install
 
-Signed APKs are published on [GitHub Releases](https://github.com/FrancescoCastaldi/fuel-ledger-android/releases), not on Google Play. See [installing and updating](docs/install.md) for automatic updates with Obtainium, the signing certificate fingerprint and how to move from a debug build.
+Signed APKs are published on [GitHub Releases](https://github.com/FrancescoCastaldi/fuel-ledger-android/releases), not on Google Play. See [installing and updating](docs/install.md) for automatic updates with Obtainium and how to move from a debug build.
 
 ## Encrypted source
 

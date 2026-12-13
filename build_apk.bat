@@ -172,9 +172,8 @@ set "ACTUAL="
 for /f "tokens=2 delims=:" %%A in ('findstr /c:"Signer #1 certificate SHA-256 digest" "%SIGNER%"') do set "ACTUAL=%%A"
 set "ACTUAL=%ACTUAL: =%"
 set "DOCUMENTED="
-for /f "tokens=2 delims= " %%A in ('findstr /b /c:"SHA-256: " docs\install.md') do if not defined DOCUMENTED set "DOCUMENTED=%%A"
-set "DOCUMENTED=%DOCUMENTED::=%"
-if not defined ACTUAL (call :fail "No certificate digest in the apksigner output") else if /i "%DOCUMENTED%"=="%ACTUAL%" (call :pass "Signing certificate equals the fingerprint in docs\install.md") else (call :fail "Signing certificate %ACTUAL% differs from docs\install.md")
+REM The pinned fingerprint is certSha256 in keystore.properties (ignored by git).
+if not defined ACTUAL (call :fail "No certificate digest in the apksigner output") else (findstr /i /c:"certSha256=%ACTUAL%" "keystore.properties" >nul 2>&1 && (call :pass "Signing certificate equals certSha256 in keystore.properties") || (call :fail "Signing certificate %ACTUAL% differs from certSha256 in keystore.properties"))
 
 :gitinfo
 set "TAGFOUND="
