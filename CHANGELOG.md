@@ -6,6 +6,19 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Added
+
+- The fuel checkpoint dialog can read odometer, remaining range and fuel percentage from a screenshot, on the phone, with no network. The values stay editable before they are saved.
+
+### Changed
+
+- Fuel predictions read the whole history: refuels and checkpoints form one timeline, recent driving weighs more (half-life of 120 days), and the range decay is calibrated from every stretch measured within one tank.
+
+### Fixed
+
+- After a fill-up with no newer checkpoint, the predicted range is the range shown before the fill-up plus the fuel added at the average consumption, instead of the range before the fill-up.
+- The range decay is no longer measured across a fill-up, and a mistyped odometer reading no longer shortens the history.
+
 ## [0.16.1] - 2026-12-13
 
 ### Changed
