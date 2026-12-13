@@ -2,20 +2,6 @@
 
 Fuel Ledger is distributed as a signed APK on [GitHub Releases](https://github.com/FrancescoCastaldi/fuel-ledger-android/releases) and from the [download page](https://francescocastaldi.github.io/fuel-ledger-android/), whose button always points at the latest one. It is not on Google Play. [Obtainium](https://github.com/ImranR98/Obtainium) can watch the releases and install updates for you.
 
-## Signing certificate
-
-Every release is signed with the same personal key. Android refuses an update signed with a different key, so this fingerprint identifies genuine builds:
-
-```text
-SHA-256: 2A:4B:94:09:10:7C:2C:D2:06:1D:BF:82:A1:9C:16:9C:2C:6B:2F:AE:38:68:76:FD:56:91:FC:FC:0F:86:1D:69
-```
-
-To check a downloaded APK on a computer with the Android build tools:
-
-```powershell
-apksigner verify --print-certs FuelLedger-vX.Y.Z.apk
-```
-
 ## Coming from a local or debug build
 
 Builds made before 0.3.0 was published, including `DiarioAuto` and the local 0.2.0 APK, were signed with a development key. Android cannot update them to a release build.
