@@ -6,6 +6,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-13
+
 ### Added
 
 - Statistics can be exported as a PDF report from the Statistics screen. The report covers the period on screen: the figures, spending per salary cycle, fill-ups, expenses, vehicle data and reminders, laid out on A4 with the app's colors and logo. It is saved where you choose, and nothing is sent anywhere.
