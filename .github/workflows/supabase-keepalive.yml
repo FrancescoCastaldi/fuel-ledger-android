@@ -13,7 +13,7 @@ jobs:
     steps:
       - name: Send keep-alive HTTP GET
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://jxrhojwcftsejxyquqyz.supabase.co' }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           if [ -z "$SUPABASE_ANON_KEY" ]; then
