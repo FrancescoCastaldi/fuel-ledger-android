@@ -6,6 +6,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-13
+
 ### Changed
 
 - Visual refresh across the app. Day mode reads as a paper logbook and night mode as an instrument cluster. The amber accent is reserved for fills, the gauge and primary actions, while text accents use a deeper amber in day mode so they stay readable on paper.
@@ -15,6 +17,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - Status labels are outlined pills. Due soon uses the warning color and overdue keeps the danger color.
 - Charts draw other spending in steel grey so fuel stays the accent, and each chart has a legend.
 - The navigation bar and home screen widget use the readable amber text accent for their selected and label colors.
+- Statistics: period totals are consistent, the average price per liter is weighted, and fuel cost per km is shown.
 
 ## [0.14.0] - 2026-11-19
 
@@ -248,7 +251,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 Version 0.1.0 was a local prototype and was not published.
 
-[Unreleased]: https://github.com/FrancescoCastaldi/fuel-ledger-android/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/FrancescoCastaldi/fuel-ledger-android/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/FrancescoCastaldi/fuel-ledger-android/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/FrancescoCastaldi/fuel-ledger-android/compare/v0.13.0...v0.14.0
 [0.6.0]: https://github.com/FrancescoCastaldi/fuel-ledger-android/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/FrancescoCastaldi/fuel-ledger-android/compare/v0.4.0...v0.5.0
