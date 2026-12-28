@@ -6,6 +6,10 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Changed
+
+- When the cloud database is paused or cannot be reached, the sync message says so and shows the date of the last successful sync.
+
 ## [0.17.0] - 2026-12-13
 
 ### Added
