@@ -6,9 +6,15 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-28
+
 ### Changed
 
 - When the cloud database is paused or cannot be reached, the sync message says so and shows the date of the last successful sync.
+
+### Fixed
+
+- The Supabase keep-alive workflow now fails when the key is missing or the answer is not a success, instead of reporting a ping that registered no activity.
 
 ## [0.17.0] - 2026-12-13
 
