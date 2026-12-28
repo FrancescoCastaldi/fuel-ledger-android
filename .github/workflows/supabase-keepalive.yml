@@ -17,18 +17,17 @@ jobs:
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           if [ -z "$SUPABASE_ANON_KEY" ]; then
-            echo "::warning::SUPABASE_ANON_KEY is not set in repository secrets. Falling back to public URL ping."
-            HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" "$SUPABASE_URL/rest/v1/")
-          else
-            HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
-              "$SUPABASE_URL/rest/v1/vehicles?select=uuid&limit=1" \
-              -H "apikey: $SUPABASE_ANON_KEY" \
-              -H "Authorization: Bearer $SUPABASE_ANON_KEY")
+            echo "::error::SUPABASE_ANON_KEY is not set in repository secrets: the keep-alive cannot register activity."
+            exit 1
           fi
+          # Query a real table with the key. Only a 2xx answer counts as activity.
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
+            "$SUPABASE_URL/rest/v1/vehicles?select=uuid&limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY")
           echo "Supabase returned HTTP $HTTP_CODE"
-          if [ "$HTTP_CODE" -ge 200 ] && [ "$HTTP_CODE" -lt 500 ]; then
+          if [ "$HTTP_CODE" -ge 200 ] && [ "$HTTP_CODE" -lt 300 ]; then
             echo "Supabase project successfully pinged (activity registered)."
           else
-            echo "Unexpected HTTP status: $HTTP_CODE"
+            echo "::error::Unexpected HTTP status: $HTTP_CODE"
             exit 1
           fi
